@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:FineControls">
+
+   <!-- ========================================
+         Стили для Flyout
+         Простая замена ModernWpf.Flyout
+         ======================================== -->
+
+   <!-- Базовый стиль для Flyout -->
+   <Style x:Key="BaseFlyoutStyle" TargetType="{x:Type local:Flyout}">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E0E0E0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="8"/>
+      <Setter Property="MinWidth" Value="100"/>
+      <Setter Property="MinHeight" Value="50"/>
+      <Setter Property="MaxWidth" Value="400"/>
+      <Setter Property="MaxHeight" Value="600"/>
+   </Style>
+
+   <!-- Стиль по умолчанию -->
+   <Style TargetType="{x:Type local:Flyout}" BasedOn="{StaticResource BaseFlyoutStyle}"/>
+
+</ResourceDictionary>

@@ -1,0 +1,131 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:FineControls">
+
+   <!--========================================
+   INTERNAL: Стили для InternalTabViewHeader
+   Этот компонент является внутренней частью TabView.-->
+
+   <!--КАСТОМИЗАЦИЯ:
+   Вы можете переопределить EdgeTabHeaderStyle в App.xaml
+   для изменения внешнего вида вкладок:
+         
+   <Style x:Key="EdgeTabHeaderStyle" TargetType="RadioButton" BasedOn="{StaticResource EdgeTabHeaderStyle}">
+       <Setter Property="FontSize" Value="14"/>
+   </Style>
+   ========================================-->
+
+   <!--========================================
+   Стиль для заголовка вкладки (RadioButton стилизованный под Edge)
+   ========================================-->
+
+   <Style x:Key="EdgeTabHeaderStyle" TargetType="RadioButton">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="MinWidth" Value="80"/>
+      <Setter Property="MaxWidth" Value="240"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#5F6368"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Margin" Value="2,4,0,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="GroupName" Value="MainTabs"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+               <Border x:Name="Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="0,0,1,0"
+                            CornerRadius="8,8,0,0"
+                            Padding="12,0">
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                     </Grid.ColumnDefinitions>
+
+                     <!-- Иконка из ViewModel (Segoe MDL2 Assets) -->
+                     <TextBlock Grid.Column="0" 
+                                       Text="{Binding Glyph}" 
+                                       FontSize="14"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       Margin="0,0,8,0"
+                                       VerticalAlignment="Center"/>
+
+                     <!-- Заголовок из ViewModel -->
+                     <TextBlock Grid.Column="1"
+                                       Text="{Binding Header}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"/>
+
+                  </Grid>
+               </Border>
+               <ControlTemplate.Triggers>
+                  <!-- Активная вкладка (IsChecked=True) -->
+                  <Trigger Property="IsChecked" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="White"/>
+                     <Setter Property="Foreground" Value="#202124"/>
+                  </Trigger>
+                  <!-- Наведение мыши -->
+                  <Trigger Property="IsMouseOver" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#F1F3F4"/>
+                  </Trigger>
+                  <!-- Активная + наведение -->
+                  <MultiTrigger>
+                     <MultiTrigger.Conditions>
+                        <Condition Property="IsChecked" Value="True"/>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                     </MultiTrigger.Conditions>
+                     <Setter TargetName="Border" Property="Background" Value="White"/>
+                  </MultiTrigger>
+               </ControlTemplate.Triggers>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- ========================================
+         Базовый стиль для InternalTabViewHeader (с ключом)
+         ======================================== -->
+   <Style x:Key="BasePartialTabViewHeaderStyle" TargetType="{x:Type local:InternalTabViewHeader}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="{x:Type local:InternalTabViewHeader}">
+               <Border Background="{TemplateBinding Background}">
+                  <!-- Заголовки вкладок без дополнительных элементов -->
+                  <!-- ВАЖНО: IsHitTestVisibleInChrome="True" только на ItemsControl -->
+                  <!-- Пустое пространство вокруг вкладок останется для перетаскивания окна -->
+                  <ItemsControl x:Name="PART_TabHeaders"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Stretch"
+                                      WindowChrome.IsHitTestVisibleInChrome="True">
+                     <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                           <!-- UniformGrid для равномерного сжатия вкладок -->
+                           <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                     </ItemsControl.ItemsPanel>
+                     <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                           <RadioButton Style="{StaticResource EdgeTabHeaderStyle}"
+                                                 IsChecked="{Binding IsSelected}"/>
+                        </DataTemplate>
+                     </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+               </Border>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- ========================================
+         Стиль по умолчанию для InternalTabViewHeader
+         (наследуется от базового, можно переопределить в App.xaml)
+         ======================================== -->
+   <Style TargetType="{x:Type local:InternalTabViewHeader}" BasedOn="{StaticResource BasePartialTabViewHeaderStyle}"/>
+
+</ResourceDictionary>

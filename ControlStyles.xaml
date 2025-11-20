@@ -1,0 +1,54 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+   <!-- ========================================
+         Главный словарь стилей для FineControls
+         Объединяет все стили отдельных контролов
+         ======================================== -->
+
+   <ResourceDictionary.MergedDictionaries>
+      <!-- Стили для InternalTabView (контент вкладок без заголовков) -->
+      <ResourceDictionary Source="TabView\InternalTabView.xaml"/>
+
+      <!-- Стили для InternalTabViewHeader (панель заголовков) -->
+      <ResourceDictionary Source="TabView\InternalTabViewHeader.xaml"/>
+
+      <!-- Стили для TabView (композитный контрол с заголовками) -->
+      <ResourceDictionary Source="TabView\TabView.xaml"/>
+
+      <!-- Стили для WindowCaptionButtons (кнопки управления окном) -->
+      <ResourceDictionary Source="WindowCaptionButtons\WindowCaptionButtons.xaml"/>
+
+      <!-- ActionButton Кнопка с иконкой и текстом для типичных действий (Delete, Add, Save, и т.д.) -->
+      <ResourceDictionary Source="ActionButton\ActionButton.xaml"/>
+
+      <!-- Контрол для ввода целых чисел с кнопками +/- в стиле DevTools -->
+      <ResourceDictionary Source="NumberBox\NumberBox.xaml"/>
+
+      <!-- Модальный диалог с асинхронным API -->
+      <ResourceDictionary Source="DialogWindow\DialogWindow.xaml"/>
+
+      <ResourceDictionary Source="Flyout\Flyout.xaml"/>
+
+      <!-- FlexListView Расширение ListView с поддержкой пропорциональных колонок (БАЗОВЫЙ класс) -->
+      <ResourceDictionary Source="FlexListvVew\FlexListvVew.xaml"/>
+
+      <!-- PropertyList Контрол для отображения списка свойств (key-value пар) в стиле DevTools -->
+      <ResourceDictionary Source="PropertyList\PropertyList.xaml"/>
+
+      <!-- HierarchyList Универсальный контрол иерархического списка в стиле DevTools -->
+      <ResourceDictionary Source="HierarchyList\HierarchyList.xaml"/>
+
+      <!-- Стили для ToolBar (навигационный тулбар браузера) -->
+      <ResourceDictionary Source="ManagedWebBrowser\ToolBar\ToolBar.xaml"/>
+
+      <!-- HtmlTreeView (дерево HTML элементов в стиле DevTools) -->
+      <ResourceDictionary Source="ManagedWebBrowser\HtmlTreeView\HtmlTreeToolbar.xaml"/>
+      <ResourceDictionary Source="ManagedWebBrowser\HtmlTreeView\HtmlTreeView.xaml"/>
+
+
+      
+
+   </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

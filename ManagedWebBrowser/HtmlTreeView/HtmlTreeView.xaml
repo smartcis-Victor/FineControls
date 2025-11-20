@@ -1,0 +1,92 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:fine="clr-namespace:FineControls"
+                    xmlns:local="clr-namespace:FineControls.ManagedWebBrowser"
+                    xmlns:converters="clr-namespace:FineControls.Converters">
+
+   <!-- ========================================
+         Стили для HtmlTreeView
+         Главный контрол HTML дерева
+         ======================================== -->
+
+   <!-- Базовый стиль для HtmlTreeView -->
+   <Style x:Key="BaseHtmlTreeViewStyle" TargetType="{x:Type local:HtmlTreeView}">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E0E0E0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="{x:Type local:HtmlTreeView}">
+               <Border Background="{TemplateBinding Background}"
+                       BorderBrush="{TemplateBinding BorderBrush}"
+                       BorderThickness="{TemplateBinding BorderThickness}">
+                  <Grid>
+                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Toolbar -->
+                        <RowDefinition Height="*"/>
+                        <!-- Tree -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- GridSplitter -->
+                        <RowDefinition Height="{Binding AttributesPanelHeight, 
+                                               RelativeSource={RelativeSource TemplatedParent}}"
+                                       MinHeight="{Binding MinAttributesPanelHeight,
+                                                  RelativeSource={RelativeSource TemplatedParent}}"/>
+                        <!-- Attributes Panel -->
+                     </Grid.RowDefinitions>
+
+                     <!-- Toolbar -->
+                     <local:HtmlTreeToolbar Grid.Row="0"
+                                           x:Name="PART_Toolbar"
+                                           ToolbarContent="{TemplateBinding ToolbarContent}"/>
+
+                     <!-- Tree Area - ИСПОЛЬЗУЕТ HierarchyList -->
+                     <Border Grid.Row="1"
+                            Background="White"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="0,1,0,0">
+                        <fine:HierarchyList x:Name="PART_HierarchyList"
+                                            ItemsSource="{Binding Nodes, RelativeSource={RelativeSource TemplatedParent}}"
+                                            SelectedItem="{Binding SelectedNode, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"                                            
+                                            ShowGlyph="False"
+                                            ShowAddInform="False"
+                                            IndentSize="20"
+                                            RowHeight="20"
+                                            Background="White"
+                                            BorderThickness="0"/>
+                     </Border>
+
+                     <!-- GridSplitter -->
+                     <GridSplitter Grid.Row="2"
+                                  Height="4"
+                                  HorizontalAlignment="Stretch"
+                                  Background="#E0E0E0"
+                                  Cursor="SizeNS"
+                                  Visibility="{Binding ShowAttributesPanel, 
+                                              RelativeSource={RelativeSource TemplatedParent},
+                                              Converter={converters:BooleanToVisibilityConverter}}"/>
+
+                     <fine:PropertyList Grid.Row="3"
+                                       x:Name="PART_PropertyList"
+                                       NameMember="Name"
+                                       ValueMember="Value"
+                                       NameHeader="Attribute"
+                                       ValueHeader="Value"
+                                       ShowHeaders ="True"
+                                       NameColumnWidth="150"
+                                       Background="White"
+                                       DataSource="{Binding SelectedNode.Attributes}"
+                                       Visibility="{Binding ShowAttributesPanel, 
+                                                   RelativeSource={RelativeSource TemplatedParent},
+                                                   Converter={converters:BooleanToVisibilityConverter}}"/>
+                  </Grid>
+               </Border>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- Стиль по умолчанию -->
+   <Style TargetType="{x:Type local:HtmlTreeView}" BasedOn="{StaticResource BaseHtmlTreeViewStyle}"/>
+
+</ResourceDictionary>

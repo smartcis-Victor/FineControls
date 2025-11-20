@@ -1,0 +1,298 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:FineControls.ManagedWebBrowser">
+
+   <!-- ========================================
+         Стили для ToolBar - навигационный тулбар браузера
+         ======================================== -->
+
+   <!-- Базовый стиль для кнопок навигации -->
+   <Style x:Key="NavigationButtonStyle" TargetType="Button">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#5F6368"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="2,0"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="Button">
+               <Border x:Name="Border"
+                       Background="{TemplateBinding Background}"
+                       BorderThickness="0"
+                       CornerRadius="4">
+                  <ContentPresenter HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+               </Border>
+               <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#E5E5E5"/>
+                  </Trigger>
+                  <Trigger Property="IsPressed" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#CCCCCC"/>
+                  </Trigger>
+                  <Trigger Property="IsEnabled" Value="False">
+                     <Setter Property="Foreground" Value="#C0C0C0"/>
+                  </Trigger>
+               </ControlTemplate.Triggers>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- Стиль для кнопки Home (с акцентом) -->
+   <Style x:Key="HomeButtonStyle" TargetType="Button" BasedOn="{StaticResource NavigationButtonStyle}">
+      <Setter Property="Foreground" Value="#1A73E8"/>
+      <Style.Triggers>
+         <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#E8F0FE"/>
+         </Trigger>
+      </Style.Triggers>
+   </Style>
+
+   <!-- Стиль для кнопки Check (зелёный акцент) -->
+   <Style x:Key="CheckButtonStyle" TargetType="Button" BasedOn="{StaticResource NavigationButtonStyle}">
+      <Setter Property="Foreground" Value="#34A853"/>
+      <Style.Triggers>
+         <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#E6F4EA"/>
+         </Trigger>
+      </Style.Triggers>
+   </Style>
+
+   <!-- Стиль для кнопки Stop (красный акцент) -->
+   <Style x:Key="StopButtonStyle" TargetType="Button" BasedOn="{StaticResource NavigationButtonStyle}">
+      <Setter Property="Foreground" Value="#EA4335"/>
+      <Style.Triggers>
+         <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#FCE8E6"/>
+         </Trigger>
+      </Style.Triggers>
+   </Style>
+
+   <!-- Стиль для адресной строки -->
+   <Style x:Key="AddressBarStyle" TargetType="TextBox">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E0E0E0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="SpellCheck.IsEnabled" Value="False"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+               <Border x:Name="Border"
+                       Background="{TemplateBinding Background}"
+                       BorderBrush="{TemplateBinding BorderBrush}"
+                       BorderThickness="{TemplateBinding BorderThickness}"
+                       CornerRadius="16">
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                     </Grid.ColumnDefinitions>
+
+                     <!-- Иконка глобуса (Segoe MDL2 Assets) -->
+                     <TextBlock Grid.Column="0"
+                                Text="&#xE774;"
+                                FontFamily="Segoe MDL2 Assets"
+                                FontSize="14"
+                                VerticalAlignment="Center"
+                                Margin="12,0,4,0"
+                                Opacity="0.7"/>
+
+                     <!-- Само текстовое поле -->
+                     <ScrollViewer x:Name="PART_ContentHost"
+                                   Grid.Column="1"
+                                   Margin="4,0,8,0"
+                                   VerticalAlignment="Center"/>
+                  </Grid>
+               </Border>
+               <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#F8F9FA"/>
+                     <Setter TargetName="Border" Property="BorderBrush" Value="#DADCE0"/>
+                  </Trigger>
+                  <Trigger Property="IsFocused" Value="True">
+                     <Setter TargetName="Border" Property="BorderBrush" Value="#1A73E8"/>
+                     <Setter TargetName="Border" Property="BorderThickness" Value="2"/>
+                  </Trigger>
+                  <Trigger Property="IsReadOnly" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#F5F5F5"/>
+                  </Trigger>
+               </ControlTemplate.Triggers>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- ========================================
+        Стиль для ToolbarButton (кнопки в ToolbarFooter)
+        ======================================== -->
+   <Style x:Key="BaseToolbarButtonStyle" TargetType="{x:Type local:ToolbarButton}">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#5F6368"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="2,0"/>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="{x:Type local:ToolbarButton}">
+               <Border x:Name="Border"
+                       Background="{TemplateBinding Background}"
+                       BorderThickness="0"
+                       CornerRadius="4">
+                  <TextBlock x:Name="IconText"
+                             Text="{TemplateBinding Glyph}"
+                             FontFamily="{TemplateBinding FontFamily}"
+                             FontSize="{TemplateBinding FontSize}"
+                             Foreground="{TemplateBinding Foreground}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+               </Border>
+               <ControlTemplate.Triggers>
+                  <!-- Тип кнопки: Normal (по умолчанию) -->
+                  <Trigger Property="ButtonType" Value="Normal">
+                     <Setter Property="Foreground" Value="#5F6368"/>
+                  </Trigger>
+
+                  <!-- Тип кнопки: Accent (синяя) -->
+                  <Trigger Property="ButtonType" Value="Accent">
+                     <Setter Property="Foreground" Value="#1A73E8"/>
+                  </Trigger>
+
+                  <!-- Тип кнопки: Success (зелёная) -->
+                  <Trigger Property="ButtonType" Value="Success">
+                     <Setter Property="Foreground" Value="#34A853"/>
+                  </Trigger>
+
+                  <!-- Тип кнопки: Danger (красная) -->
+                  <Trigger Property="ButtonType" Value="Danger">
+                     <Setter Property="Foreground" Value="#EA4335"/>
+                  </Trigger>
+
+                  <!-- IsMouseOver - общее состояние -->
+                  <Trigger Property="IsMouseOver" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#E5E5E5"/>
+                  </Trigger>
+
+                  <!-- IsMouseOver для каждого типа кнопки -->
+                  <MultiTrigger>
+                     <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="ButtonType" Value="Accent"/>
+                     </MultiTrigger.Conditions>
+                     <Setter TargetName="Border" Property="Background" Value="#E8F0FE"/>
+                  </MultiTrigger>
+
+                  <MultiTrigger>
+                     <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="ButtonType" Value="Success"/>
+                     </MultiTrigger.Conditions>
+                     <Setter TargetName="Border" Property="Background" Value="#E6F4EA"/>
+                  </MultiTrigger>
+
+                  <MultiTrigger>
+                     <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="ButtonType" Value="Danger"/>
+                     </MultiTrigger.Conditions>
+                     <Setter TargetName="Border" Property="Background" Value="#FCE8E6"/>
+                  </MultiTrigger>
+
+                  <!-- IsPressed -->
+                  <Trigger Property="IsPressed" Value="True">
+                     <Setter TargetName="Border" Property="Background" Value="#CCCCCC"/>
+                  </Trigger>
+
+                  <!-- IsEnabled = False -->
+                  <Trigger Property="IsEnabled" Value="False">
+                     <Setter Property="Foreground" Value="#C0C0C0"/>
+                  </Trigger>
+               </ControlTemplate.Triggers>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- Стиль по умолчанию для ToolbarButton -->
+   <Style TargetType="{x:Type local:ToolbarButton}" BasedOn="{StaticResource BaseToolbarButtonStyle}"/>
+
+   <!-- Базовый стиль для ToolBar -->
+   <Style x:Key="BaseWebToolbarStyle" TargetType="{x:Type local:ToolBar}">
+      <Setter Property="Height" Value="48"/>
+      <Setter Property="Background">
+         <Setter.Value>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+               <GradientStop Color="#F8F9FA" Offset="0"/>
+               <GradientStop Color="#EEEEEE" Offset="1"/>
+            </LinearGradientBrush>
+         </Setter.Value>
+      </Setter>
+      <Setter Property="Template">
+         <Setter.Value>
+            <ControlTemplate TargetType="{x:Type local:ToolBar}">
+               <Border Background="{TemplateBinding Background}"
+                       BorderBrush="#E0E0E0"
+                       BorderThickness="0,0,0,1"
+                       Padding="8,6">
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <!-- Кнопки навигации (Back, Forward, Refresh) -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Адресная строка -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- Кнопки действий (Home, Check, Stop, HTML) -->
+                        <ColumnDefinition Width="Auto"/>
+                     </Grid.ColumnDefinitions>
+
+                     <!-- ЛЕВАЯ ГРУППА: Навигация -->
+                     <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,8,0">
+                        <Button x:Name="PART_BackButton"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Visibility="Collapsed"
+                                Content="&#xE72B;"
+                                ToolTip="Назад"/>
+                        <Button x:Name="PART_ForwardButton"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Visibility="Collapsed"
+                                Content="&#xE72A;"
+                                ToolTip="Вперёд"/>
+                        <Button x:Name="PART_RefreshButton"
+                                Style="{StaticResource NavigationButtonStyle}"
+                                Content="&#xE72C;"
+                                ToolTip="Обновить"/>
+                     </StackPanel>
+
+                     <!-- ЦЕНТР: Адресная строка -->
+                     <TextBox x:Name="PART_AddressBar"
+                              Grid.Column="1"
+                              Text="{Binding Address, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              Style="{StaticResource AddressBarStyle}"/>
+
+                     <!-- ПРАВАЯ ГРУППА: Действия -->
+                     <ContentPresenter Grid.Column="2"
+                           Content="{TemplateBinding ToolbarFooter}"
+                           VerticalAlignment="Center"
+                           Margin="8,0,0,0"/>
+                  </Grid>
+               </Border>
+            </ControlTemplate>
+         </Setter.Value>
+      </Setter>
+   </Style>
+
+   <!-- Стиль по умолчанию -->
+   <Style TargetType="{x:Type local:ToolBar}" BasedOn="{StaticResource BaseWebToolbarStyle}"/>
+
+</ResourceDictionary>

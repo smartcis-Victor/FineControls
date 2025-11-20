@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>168946bc-d7df-4060-9b9a-36cebf3d5d6e</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>FineControls</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)ActionButton\ActionButton.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BatchObservableCollection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\BooleanToVisibilityConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\ConverterBase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Converters\EqualityConverters.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DialogWindow\DialogWindow.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FlexListvVew\FlexGridViewColumn.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FlexListvVew\FlexListvVew.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Flyout\Flyout.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GlyphIcon\GlyphIcon.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HierarchyList\HierarchyList.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HierarchyList\HierarchyConverters.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)HierarchyList\HierarchyNode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Glyphs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\HtmlTreeView\HtmlTreeNode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\HtmlTreeView\HtmlTreeToolbar.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\HtmlTreeView\HtmlTreeView.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NumberBox\NumberBox.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PropertyList\PropertyList.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)RelayCommand.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TabView\InternalTabView.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TabView\InternalTabViewHeader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)StylesLoader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TabView\TabView.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TabView\TabViewItem.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TransferList\TransferList.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TransferList\TransferListDialog.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UIHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\IManagedBrowser.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\ToolBar\ToolBar.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\ToolBar\ToolBarButton.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WindowCaptionButtons\WindowCaptionButtons.cs" />
+    <Page Include="$(MSBuildThisFileDirectory)ActionButton\ActionButton.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)ControlStyles.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)DialogWindow\DialogWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)FlexListvVew\FlexListvVew.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Flyout\Flyout.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)HierarchyList\HierarchyList.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\HtmlTreeView\HtmlTreeToolbar.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\HtmlTreeView\HtmlTreeView.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)NumberBox\NumberBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)PropertyList\PropertyList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)TabView\InternalTabView.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)TabView\InternalTabViewHeader.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)TabView\TabView.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)ManagedWebBrowser\ToolBar\ToolBar.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)TransferList\TransferList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)TransferList\TransferListDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)WindowCaptionButtons\WindowCaptionButtons.xaml" />
+  </ItemGroup>
+</Project>
